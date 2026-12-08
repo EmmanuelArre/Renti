@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 /// Envoltura de Firebase Authentication (correo/contraseña y Google).
@@ -76,6 +77,19 @@ class AuthService {
   ///   final credencial = GoogleAuthProvider.credential(
   ///       idToken: cuenta.authentication.idToken);
   Future<User?> iniciarConGoogle() async {
+    if (kIsWeb) {
+      // En el navegador Firebase abre su propia ventana de Google.
+      try {
+        final cred = await _auth.signInWithPopup(GoogleAuthProvider());
+        return cred.user;
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'popup-closed-by-user' ||
+            e.code == 'cancelled-popup-request') {
+          return null;
+        }
+        rethrow;
+      }
+    }
     final google = GoogleSignIn(scopes: const ['email']);
     final cuenta = await google.signIn();
     if (cuenta == null) return null;
@@ -91,10 +105,12 @@ class AuthService {
   // ------------------------------------------------------------------ cierre
 
   Future<void> cerrarSesion() async {
-    try {
-      await GoogleSignIn().signOut();
-    } catch (_) {
-      // Si Google no estaba en uso, no hay nada que cerrar.
+    if (!kIsWeb) {
+      try {
+        await GoogleSignIn().signOut();
+      } catch (_) {
+        // Si Google no estaba en uso, no hay nada que cerrar.
+      }
     }
     await _auth.signOut();
   }

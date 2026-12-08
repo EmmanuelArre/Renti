@@ -1,0 +1,47 @@
+name: Publicar pagina y app web
+
+on:
+  push:
+    branches: [emmanuel]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp -r docs _site
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+
+      - name: Compilar la app web
+        run: |
+          if grep -q PEGA_AQUI lib/firebase_web.dart; then
+            echo "::warning::Falta pegar apiKey y appId en lib/firebase_web.dart. Se publica solo la pagina."
+            exit 0
+          fi
+          flutter pub get
+          dart run sqflite_common_ffi_web:setup
+          flutter build web --release --base-href "/${{ github.event.repository.name }}/app/"
+          cp -r build/web _site/app
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

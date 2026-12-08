@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renti · Rentas para estudiantes</title>
+<meta name="description" content="App Android para encontrar y publicar rentas para estudiantes.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<style>
+:root{--azul:#2563EB;--naranja:#FF6B35;--fondo:#FFF8F0;--tinta:#1A2035;--gris:#5b6272;--linea:#E8EAF0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.55}
+.caja{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;gap:10px;padding-top:20px;font-weight:800;font-size:1.25rem}
+nav img{width:38px;height:38px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:48px;padding-bottom:64px}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.02em}
+.hero p{font-size:1.15rem;color:var(--gris);margin:18px 0 28px;max-width:46ch}
+.boton{display:inline-block;background:var(--naranja);color:#fff;text-decoration:none;font-weight:700;font-size:1.1rem;padding:16px 28px;border-radius:16px;box-shadow:0 10px 24px rgba(255,107,53,.32)}
+.boton:hover{filter:brightness(1.06)}
+.boton:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.boton.web{background:var(--azul);box-shadow:0 10px 24px rgba(37,99,235,.28);margin-top:10px}
+.boton[hidden],[data-web][hidden]{display:none}
+.nota{display:block;margin-top:12px;font-size:.9rem;color:var(--gris)}
+.tel{display:block;width:100%;height:auto;border-radius:28px;border:8px solid var(--tinta);box-shadow:0 24px 48px rgba(26,32,53,.18);background:#fff}
+.hero .tel{max-width:290px;justify-self:center}
+section{padding:48px 0}
+h2{font-size:1.7rem;margin-bottom:8px}
+.sub{color:var(--gris);margin-bottom:28px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.rol{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:22px}
+.rol h3{color:var(--azul);margin-bottom:6px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:26px 22px}
+figure{text-align:center}
+figure a{display:block}
+figcaption{margin-top:10px;font-weight:600;font-size:.95rem}
+ol{padding-left:22px;max-width:62ch}
+ol li{margin-bottom:10px}
+footer{border-top:1px solid var(--linea);padding:28px 0 40px;font-size:.9rem;color:var(--gris)}
+footer a{color:var(--azul)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}.galeria{grid-template-columns:repeat(2,1fr);gap:20px 14px}.tel{border-width:5px;border-radius:20px}}
+</style>
+</head>
+<body>
+<nav class="caja"><img src="icono.svg" alt="">Renti</nav>
+
+<header class="caja hero">
+  <div>
+    <h1>Encuentra tu próximo espacio</h1>
+    <p>Habitaciones, departamentos y casas en renta para estudiantes. Busca, guarda tus favoritos y escribe al arrendador desde tu celular.</p>
+    <a class="boton apk" href="https://github.com/EmmanuelArre/Renti/releases/latest/download/renti.apk">Descargar APK para Android</a>
+    <a class="boton web" href="app/" hidden>Abrir en iPhone (Safari)</a>
+    <span class="nota">Versión 1.0.0 · 89 MB aprox. · Android 7.0 o superior</span>
+  </div>
+  <img class="tel" src="capturas/detalle.jpg" alt="Detalle de un departamento con precio y botón Reservar">
+</header>
+
+<main class="caja">
+<section>
+  <h2>Tres tipos de cuenta</h2>
+  <p class="sub">Cada una abre su propio panel.</p>
+  <div class="roles">
+    <div class="rol"><h3>Estudiante</h3><p>Explora por tipo, filtra, guarda favoritos, solicita una renta y chatea con el arrendador.</p></div>
+    <div class="rol"><h3>Arrendador</h3><p>Publica propiedades con fotos, responde solicitudes y consulta su historial de rentas.</p></div>
+    <div class="rol"><h3>Administrador</h3><p>Aprueba o rechaza publicaciones, atiende reportes y revisa usuarios y estadísticas.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Capturas</h2>
+  <p class="sub">Toca una imagen para verla completa.</p>
+  <div class="galeria">
+    <figure><a href="capturas/login.jpg"><img class="tel" loading="lazy" src="capturas/login.jpg" alt="Pantalla de inicio de sesión"></a><figcaption>Inicio de sesión</figcaption></figure>
+    <figure><a href="capturas/registro.jpg"><img class="tel" loading="lazy" src="capturas/registro.jpg" alt="Pantalla para completar el perfil y elegir rol"></a><figcaption>Elegir tipo de cuenta</figcaption></figure>
+    <figure><a href="capturas/detalle.jpg"><img class="tel" loading="lazy" src="capturas/detalle.jpg" alt="Detalle de una propiedad"></a><figcaption>Detalle de propiedad</figcaption></figure>
+    <figure><a href="capturas/busqueda.jpg"><img class="tel" loading="lazy" src="capturas/busqueda.jpg" alt="Búsqueda sin resultados con botón para limpiar filtros"></a><figcaption>Búsqueda con filtros</figcaption></figure>
+    <figure><a href="capturas/panel-arrendador.jpg"><img class="tel" loading="lazy" src="capturas/panel-arrendador.jpg" alt="Panel del arrendador"></a><figcaption>Panel del arrendador</figcaption></figure>
+    <figure><a href="capturas/mis-propiedades.jpg"><img class="tel" loading="lazy" src="capturas/mis-propiedades.jpg" alt="Lista de propiedades del arrendador"></a><figcaption>Mis propiedades</figcaption></figure>
+    <figure><a href="capturas/publicar.jpg"><img class="tel" loading="lazy" src="capturas/publicar.jpg" alt="Formulario para publicar una propiedad"></a><figcaption>Publicar propiedad</figcaption></figure>
+    <figure><a href="capturas/panel-admin.jpg"><img class="tel" loading="lazy" src="capturas/panel-admin.jpg" alt="Panel de administración"></a><figcaption>Panel de administración</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Cómo instalarla</h2>
+  <ol>
+    <li>Abre esta página en tu celular Android y toca <strong>Descargar APK</strong>.</li>
+    <li>Cuando termine la descarga, abre el archivo <strong>renti.apk</strong>.</li>
+    <li>Si Android lo bloquea, activa <strong>Instalar apps desconocidas</strong> para tu navegador y vuelve a abrirlo.</li>
+    <li>Toca <strong>Instalar</strong>, abre Renti y crea tu cuenta.</li>
+  </ol>
+  <p style="margin:24px 0"><a class="boton apk" href="https://github.com/EmmanuelArre/Renti/releases/latest/download/renti.apk">Descargar APK</a></p>
+</section>
+
+<section data-web hidden>
+  <h2>En iPhone</h2>
+  <ol>
+    <li>Abre esta página en <strong>Safari</strong> y toca <strong>Abrir en iPhone</strong>.</li>
+    <li>Toca el botón <strong>Compartir</strong> y elige <strong>Agregar a pantalla de inicio</strong>.</li>
+    <li>Abre Renti desde el ícono, como cualquier otra app.</li>
+  </ol>
+</section>
+</main>
+
+<footer><div class="caja">Proyecto escolar. Los pagos son simulados y el mapa es ilustrativo. <a id="repo" href="https://github.com/EmmanuelArre/Renti">Código en GitHub</a></div></footer>
+
+<script>
+// El botón web solo aparece si la app web ya está publicada.
+fetch('app/index.html', {method: 'HEAD'}).then(function (res) {
+  if (res.ok) document.querySelectorAll('.web,[data-web]').forEach(function (e) { e.hidden = false; });
+}).catch(function () {});
+// Si la página se publica en otra cuenta (usuario.github.io/repo), los enlaces la siguen.
+var m = location.hostname.match(/^([^.]+)\.github\.io$/), r = location.pathname.split('/')[1];
+if (m && r) {
+  var base = 'https://github.com/' + m[1] + '/' + r;
+  document.querySelectorAll('.apk').forEach(function (a) { a.href = base + '/releases/latest/download/renti.apk'; });
+  document.getElementById('repo').href = base;
+}
+</script>
+</body>
+</html>
