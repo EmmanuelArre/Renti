@@ -5,7 +5,7 @@ class AppNotification {
   final String id;
   final String userId;
   final String originId; // quién la generó (las reglas lo exigen)
-  final String type; // solicitud | arrendamiento | moderacion | reporte
+  final String type; // solicitud | arrendamiento | moderacion | reporte | mensaje
   final String title;
   final String message;
   final bool read;

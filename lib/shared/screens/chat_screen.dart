@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:renti/core/services/avisos_telefono.dart';
 import 'package:renti/core/state/app_state.dart';
 import 'package:renti/core/theme/app_theme.dart';
 import 'package:renti/core/widgets/common_widgets.dart';
@@ -29,10 +30,12 @@ class _ChatScreenState extends State<ChatScreen> {
   void initState() {
     super.initState();
     ChatRepository.instance.marcarLeido(_chatId, _miUid);
+    AvisosTelefono.instance.chatAbierto = widget.otherId;
   }
 
   @override
   void dispose() {
+    AvisosTelefono.instance.chatAbierto = null;
     _input.dispose();
     _scroll.dispose();
     super.dispose();

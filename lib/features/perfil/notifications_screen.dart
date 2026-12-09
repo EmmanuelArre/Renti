@@ -33,6 +33,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         'arrendamiento' => Icons.home_outlined,
         'moderacion' => Icons.verified_outlined,
         'reporte' => Icons.flag_outlined,
+        'mensaje' => Icons.chat_bubble_outline_rounded,
         _ => Icons.notifications_none_rounded,
       };
 

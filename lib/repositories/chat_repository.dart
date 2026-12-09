@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'package:renti/core/constants/app_constants.dart';
@@ -6,6 +8,7 @@ import 'package:renti/core/validators/validators.dart';
 import 'package:renti/models/app_user.dart';
 import 'package:renti/models/chat.dart';
 import 'package:renti/models/model_utils.dart';
+import 'package:renti/repositories/notification_repository.dart';
 
 /// Mensajería entre estudiante y arrendador.
 /// `chats/{uidA_uidB}` + subcolección `mensajes`. Se lee en tiempo real.
@@ -86,6 +89,13 @@ class ChatRepository {
       'texto': t,
       'creadoEn': ahora,
     });
+    unawaited(NotificationRepository.instance.avisar(
+      paraUid: otroUid,
+      deUid: yo.uid,
+      tipo: 'mensaje',
+      titulo: 'Mensaje de ${yo.nombre}',
+      mensaje: t,
+    ));
   }
 
   Future<void> marcarLeido(String chatId, String miUid) async {

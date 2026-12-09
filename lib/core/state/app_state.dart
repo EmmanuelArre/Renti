@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:renti/core/constants/app_constants.dart';
 import 'package:renti/core/database/app_database.dart';
 import 'package:renti/core/services/auth_service.dart';
+import 'package:renti/core/services/avisos_telefono.dart';
 import 'package:renti/core/services/image_service.dart';
 import 'package:renti/core/validators/validators.dart';
 import 'package:renti/models/app_notification.dart';
@@ -197,6 +198,10 @@ class AppState extends ChangeNotifier {
     await _users.guardarLocal(perfil);
     tab = 0;
     notifyListeners();
+    unawaited(AvisosTelefono.instance.escuchar(perfil.uid, (lista) {
+      notifications = lista;
+      notifyListeners();
+    }));
 
     if (!admin &&
         AuthService.instance.usaContrasena(fb) &&
@@ -234,6 +239,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> cerrarSesion() async {
+    await AvisosTelefono.instance.detener();
     await AuthService.instance.cerrarSesion();
     await cacheSegura0(() => AppDatabase.instance.limpiar());
     _resetear();
