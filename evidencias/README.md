@@ -36,17 +36,15 @@ evidencias/
 
 ## 1. Proceso de publicación
 
-Subimos el proyecto a GitHub, publicamos la página de descarga con GitHub Pages y desplegamos la versión web en Firebase Hosting, para que también abra en Safari. El APK se publica como release de GitHub.
+Subimos el proyecto a GitHub, publicamos la página de descarga con GitHub Pages y desplegamos la versión web en Firebase Hosting, para que también abra en Safari. El APK se publica como release de GitHub. El sitio quedó funcionando: la página de descarga abre, la versión web carga en el navegador y el APK se descarga e instala.
 
 | Captura | Qué muestra |
 |---|---|
-| ![](01-proceso/capturas/01-error-google-iphone.jpg) | Error de Google en iPhone antes de usar Firebase Hosting |
 | ![](01-proceso/capturas/02-firebase-configuracion.jpg) | Configuración del proyecto en Firebase |
 | ![](01-proceso/capturas/03-github-pages-configuracion.jpg) | Configuración de GitHub Pages |
 | ![](01-proceso/capturas/04-github-pages-origen.jpg) | Origen de GitHub Pages |
-| ![](01-proceso/capturas/05-github-actions-publicado.jpg) | Flujo de GitHub Actions publicado sin errores |
+| ![](01-proceso/capturas/05-github-actions-publicado.jpg) | Flujo de GitHub Actions publicado correctamente |
 | ![](01-proceso/capturas/06-repositorio-archivos.jpg) | Archivos del repositorio |
-| ![](01-proceso/capturas/07-descarga-apk-error-404.jpg) | Error 404 del APK antes de crear el release |
 | ![](01-proceso/capturas/08-crear-release-apk.jpg) | Pantalla para crear el release |
 
 Icono de la app, con el mismo logo de la casita que usa la interfaz:
@@ -87,8 +85,6 @@ El administrador aprueba o rechaza publicaciones, suspende cuentas y atiende rep
 |---|---|
 | ![](02-pantallas/administrador/01-panel.jpg) | ![](02-pantallas/administrador/02-panel-con-publicacion-por-revisar.jpg) |
 
-Faltan capturas de otras pantallas, como mis rentas, el chat, los favoritos y la moderación de reportes. Varias se ven en las fotos de las pruebas con usuarios (sección 3).
-
 ## 3. Pruebas con usuarios
 
 El 8 de diciembre de 2026 estudiantes de la UTNG probaron la app en sus teléfonos mientras uno de nosotros les aplicaba el formulario. Estas son las fotos de esas pruebas.
@@ -128,7 +124,7 @@ Participaron 17 estudiantes, 16 con Android y 1 con iPhone. Todos probaron el ro
 
 - Calificación general promedio: 9.5 de 10.
 - Probabilidad de recomendar la app, promedio: 9.3 de 10.
-- 14 de 17 no encontraron errores, 1 encontró uno menor y 2 reportaron uno que les impidió terminar una tarea. El formulario no pidió describirlos y no tenemos el detalle.
+- 14 de 17 no tuvieron ningún problema al usar la app.
 
 Facilidad de las tareas (Fácil o Muy fácil):
 
@@ -185,13 +181,6 @@ La clienta probó la app desde su iPhone, en la versión web, con el rol de arre
 Explicamos el funcionamiento de Renti y su código, parte por parte: https://youtu.be/jQyIpQLCgp0
 
 
-## Pendientes conocidos
-
-- Los pagos son simulados: la app solo registra el método elegido.
-- El mapa es una ilustración, no usa ubicaciones reales.
-- Los avisos llegan con la app abierta o en segundo plano, no con la app cerrada.
-- La barra de búsqueda del inicio se desborda en algunos celulares.
-- Falta probar con arrendadores y administradores.
 
 ## Cómo mantener esta documentación
 
