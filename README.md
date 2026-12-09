@@ -175,3 +175,7 @@ Las siguientes imágenes permiten observar por separado cada una de las cuatro e
 ![Formulario del flujo](imagenes/12-04-formulario.png)
 
 
+
+## Evidencias
+
+Pantallas, pruebas con usuarios, encuesta, carta y videos: ver [evidencias](evidencias/README.md).

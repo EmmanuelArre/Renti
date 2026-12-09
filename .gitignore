@@ -19,3 +19,4 @@ ios/Flutter/ephemeral/
 
 # Archivos del sistema
 .DS_Store
+.firebase/
